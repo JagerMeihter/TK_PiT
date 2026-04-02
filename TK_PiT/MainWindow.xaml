@@ -1,0 +1,67 @@
+﻿<Window x:Class="TK_PiT.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вариант №17" 
+        Height="480" Width="880"
+        Background="#E5E5E5" 
+        FontFamily="Segoe UI" 
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize">
+
+    <Grid Margin="30">
+        <!-- Фон с точками (имитация бланка) -->
+        <Rectangle Fill="#F0F0F0" Opacity="0.9"/>
+        <!-- Можно добавить Background Image с точками позже, если нужно идеально -->
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320"/>
+                <ColumnDefinition Width="40"/>
+                <ColumnDefinition Width="260"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая часть: поля ввода -->
+            <StackPanel Grid.Column="0" Margin="0,20,0,0">
+                <StackPanel Margin="0,0,0,18" Orientation="Horizontal">
+                    <Label Content="Сумма" Width="140" FontSize="14" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtSum" Width="160" Height="28" FontSize="14"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,18" Orientation="Horizontal">
+                    <Label Content="Срок (месяцев)" Width="140" FontSize="14" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtMonths" Width="160" Height="28" FontSize="14"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,30" Orientation="Horizontal">
+                    <Label Content="Процентная ставка" Width="140" FontSize="14" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtRate" Width="160" Height="28" FontSize="14"/>
+                </StackPanel>
+
+                <!-- Результат -->
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Label Content="Доход по вкладу =" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Label x:Name="lblIncome" Content="0.00" FontSize="16" FontWeight="Bold" Foreground="#0066CC" Margin="15,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Правая часть: схема начисления -->
+            <GroupBox Grid.Column="2" Header="Схема начисления %" Margin="0,20,0,0" Height="160" VerticalAlignment="Top">
+                <StackPanel Margin="10">
+                    <RadioButton x:Name="rbSimple" Content="простые проценты" FontSize="13" IsChecked="True" Margin="0,5"/>
+                    <RadioButton x:Name="rbCompound" Content="сложные проценты" FontSize="13" Margin="0,8"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Кнопка Вычислить -->
+            <Button x:Name="btnCalculate" Content="Вычислить" 
+                    Grid.Column="2" 
+                    HorizontalAlignment="Right" 
+                    VerticalAlignment="Bottom" 
+                    Width="140" Height="38" 
+                    FontSize="14" FontWeight="SemiBold"
+                    Background="#333333" Foreground="White"
+                    Margin="0,0,10,30"
+                    Click="btnCalculate_Click"/>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TK_PiT/TK_PiT.csproj" />
+  <Project Path="TK_PiT_test/TK_PiT_test.csproj" />
+</Solution>
